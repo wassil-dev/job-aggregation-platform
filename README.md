@@ -227,11 +227,10 @@ docker exec ws_platform-airflow-scheduler-1 airflow dags test <dag-id> 2025-01-0
 docker exec ws_platform-airflow-scheduler-1 airflow tasks test <dag-id> <task-id> 2025-01-01
 ```
 
-## Docs
+## Documentation
 
-- [Architecture Details](docs/ARCHITECTURE.md) - System design deep dive
-- [Deployment Guide](docs/DEPLOYMENT.md) - Production deployment steps
-- [Data Model](docs/DATA_MODEL.md) - Database schema and ETL logic
+- [Architecture](docs/ARCHITECTURE.md) - How the system works
+- [Deployment](docs/DEPLOYMENT.md) - Setup and installation guide
 
 ## License
 
