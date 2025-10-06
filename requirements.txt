@@ -1,0 +1,39 @@
+# =================================================================
+# Python Dependencies for Airflow 3.1.0
+# =================================================================
+# NOTE: Some packages are already included in base Airflow image.
+# This file only includes ADDITIONAL packages needed for your workflows.
+
+# -----------------------------------------------------------------
+# Web Scraping (NOT included in Airflow)
+# -----------------------------------------------------------------
+beautifulsoup4==4.12.3    # HTML/XML parsing
+selenium==4.16.0          # Browser automation
+playwright==1.41.0        # Modern browser automation
+lxml==5.1.0              # XML/HTML parser (faster than html.parser)
+
+# -----------------------------------------------------------------
+# Data Processing
+# -----------------------------------------------------------------
+pandas==2.2.0            # Data manipulation (NOT in base Airflow)
+numpy==1.26.3            # Numerical computing (pandas dependency, may be included)
+pyarrow==15.0.0          # Apache Arrow for Parquet support
+fastparquet==2024.2.0    # Fast Parquet I/O alternative
+psycopg2-binary==2.9.9   # PostgreSQL adapter for Python
+
+# -----------------------------------------------------------------
+# Storage
+# -----------------------------------------------------------------
+minio==7.2.3             # MinIO/S3 object storage client
+
+# -----------------------------------------------------------------
+# Airflow Providers (Additional functionality)
+# -----------------------------------------------------------------
+apache-airflow-providers-postgres==5.10.0   # PostgreSQL operators
+apache-airflow-providers-amazon==9.14.0     # AWS/S3 operators (latest stable for Airflow 3.x)
+apache-airflow-providers-telegram==4.6.0    # Telegram notifications
+
+# -----------------------------------------------------------------
+# Utilities
+# -----------------------------------------------------------------
+python-dotenv==1.0.0     # Load .env files (mainly for local dev)
