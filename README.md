@@ -1,10 +1,10 @@
 # Job Aggregation Platform
 
-A production data pipeline for scraping, processing, and aggregating job listings from multiple job boards. Built with Apache Airflow 3.1.0, MinIO for data lake storage, PostgreSQL for the data warehouse, and a Telegram bot for job search.
+A production data pipeline for scraping, processing, and aggregating job listings from multiple job boards. Built with Apache Airflow 3.1.0, MinIO for data lake storage, PostgreSQL for the data warehouse, and a Telegram bot for job notifications.
 
 ## What This Does
 
-This platform collects job postings from various job boards, cleans and deduplicates the data, and makes it searchable through a Telegram bot. It's designed to give you a unified view of the job market across different platforms without having to check each site individually.
+This platform collects job postings from various job boards, cleans and deduplicates the data, and sends notifications to users via Telegram bot. It's designed to automatically notify you of new jobs matching your criteria without having to check each site manually.
 
 ## Tech Stack
 
@@ -112,9 +112,9 @@ Transform DAGs run 30 minutes after scrapers to:
 - Load into PostgreSQL staging tables
 - Merge into production tables
 
-### 3. Search via Telegram Bot
+### 3. Job Notifications via Telegram
 
-Users interact with the bot to search jobs. The bot queries the data warehouse and returns results.
+The bot monitors the data warehouse for new jobs and sends notifications to subscribed users based on their preferences.
 
 ## Operations
 

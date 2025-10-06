@@ -1,95 +1,68 @@
 # Telegram Bot Service
 
-FastAPI-based Telegram bot for querying the job data warehouse.
+FastAPI-based Telegram bot for sending job notifications.
+
+## What It Does
+
+The bot monitors the PostgreSQL data warehouse for new job postings and automatically sends notifications to subscribed users based on their preferences (keywords, locations, salary range, etc.).
 
 ## Features
 
-- Natural language job search
-- Real-time queries to PostgreSQL DWH
-- Company and location filters
-- Salary range filtering
-- Job alerts and notifications
+- Job notification subscriptions
+- Filter by keywords, location, salary
+- Daily/instant notification modes
+- User preference management
 
-## Structure
+## Architecture
 
 ```
 telegram_bot/
 ├── main.py              # FastAPI application
-├── bot/
-│   ├── handlers.py      # Telegram bot handlers
-│   ├── commands.py      # Bot commands
-│   └── keyboards.py     # Interactive keyboards
-├── database/
-│   ├── models.py        # SQLAlchemy models
-│   ├── queries.py       # Database queries
-│   └── connection.py    # DB connection
-├── requirements.txt     # Python dependencies
-└── Dockerfile          # Container image
+├── bot/                 # Bot handlers
+├── database/            # DB connection and queries
+├── requirements.txt
+└── Dockerfile
 ```
 
-## Commands
+## How It Works
 
-- `/start` - Welcome message
-- `/search <keyword>` - Search jobs
-- `/companies` - List top companies
-- `/locations` - Popular job locations
-- `/stats` - Market statistics
-- `/alerts` - Set up job alerts
-- `/help` - Show help
-
-## Example Usage
-
-```
-User: /search data engineer remote
-Bot: 🔍 Found 45 jobs matching "data engineer remote"
-
-📌 Senior Data Engineer @ TechCorp
-   📍 Remote
-   💰 $120k - $150k
-   🔗 Apply: https://...
-
-📌 Data Engineer @ CloudSoft
-   📍 Remote
-   💰 $100k - $130k
-   🔗 Apply: https://...
-
-[Show more...] button
-```
+1. Users subscribe via Telegram commands
+2. Set their job preferences (keywords, locations, etc.)
+3. Bot periodically checks for new jobs in the database
+4. Sends notifications for matching jobs
+5. Users can update preferences or unsubscribe anytime
 
 ## Setup
 
-1. Create bot with @BotFather on Telegram
-2. Get bot token
-3. Add to `.env`:
-   ```
-   TELEGRAM_BOT_TOKEN=your-token-here
-   ```
-4. Start service:
-   ```bash
-   docker compose up -d telegram-bot
-   ```
+Get a bot token from @BotFather on Telegram, then add to `.env`:
+
+```env
+TELEGRAM_BOT_TOKEN=your-token-here
+```
+
+Start the service:
+```bash
+docker compose up -d telegram-bot
+```
 
 ## API Endpoints
 
 - `GET /health` - Health check
-- `POST /webhook` - Telegram webhook
-- `GET /stats` - System statistics
-- `POST /alerts` - Manage alerts
+- `POST /webhook` - Telegram webhook endpoint
 
-## Production Deployment
+## Environment Variables
 
-For production:
-- Use webhook instead of polling
-- Add rate limiting
-- Implement user authentication
-- Add caching layer (Redis)
-- Set up monitoring
+- `TELEGRAM_BOT_TOKEN` - Bot token from BotFather
+- `DWH_DATABASE_URL` - PostgreSQL connection string
+- `FASTAPI_HOST` - Host to bind (default: 0.0.0.0)
+- `FASTAPI_PORT` - Port to listen on (default: 8000)
 
-## Note
+## Development
 
-This is a demonstration of the architecture. In production, you would:
-- Implement proper error handling
-- Add user session management
-- Implement analytics tracking
-- Add more sophisticated NLP for search
-- Integrate with ML models for job recommendations
+For local development without Docker:
+
+```bash
+cd telegram_bot
+pip install -r requirements.txt
+python main.py
+```

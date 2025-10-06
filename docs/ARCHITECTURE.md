@@ -38,7 +38,7 @@ jobs-processed/
 
 ### Telegram Bot
 
-FastAPI application that provides a chat interface for searching jobs. Queries the PostgreSQL data warehouse directly.
+FastAPI application that sends job notifications to users. Monitors PostgreSQL data warehouse for new jobs and notifies subscribed users.
 
 ## Data Flow
 
@@ -51,7 +51,7 @@ Transform DAG (+30min) → Clean data → MinIO processed/
     ↓
 Load to PostgreSQL
     ↓
-Telegram Bot queries → User gets results
+Telegram Bot checks for new jobs → Sends notifications to users
 ```
 
 ### 1. Scraping
@@ -76,11 +76,11 @@ Telegram Bot queries → User gets results
 - Handle duplicates with UPSERT logic
 - Update metadata (scraped_at timestamp, etc.)
 
-### 4. Query
+### 4. Notifications
 
-- Users search via Telegram bot
-- Bot queries PostgreSQL
-- Results returned in chat
+- Bot monitors PostgreSQL for new jobs
+- Matches jobs against user preferences
+- Sends notifications via Telegram
 
 ## Scalability
 
