@@ -89,13 +89,23 @@ Default credentials:
 - Username: `airflow`
 - Password: `airflow`
 
-### 9. Set Up Connections
+### 9. Set Up Airflow Connections
 
-```bash
-./scripts/setup_all_connections.sh
-```
+Go to Airflow UI → Admin → Connections and add:
 
-This creates the necessary Airflow connections for MinIO and PostgreSQL.
+**MinIO S3 Connection**:
+- Connection ID: `minio_s3`
+- Connection Type: `Amazon Web Services`
+- Extra: `{"endpoint_url": "http://minio:9000", "aws_access_key_id": "minioadmin", "aws_secret_access_key": "minioadmin"}`
+
+**PostgreSQL DWH**:
+- Connection ID: `postgres_dwh`
+- Connection Type: `Postgres`
+- Host: `postgres-dwh`
+- Schema: `jobs_dwh`
+- Login: `dwh_user`
+- Password: (from .env)
+- Port: `5432`
 
 ## Service URLs
 

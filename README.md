@@ -67,9 +67,7 @@ docker compose ps
 
 ### Set Up Airflow Connections
 
-```bash
-./scripts/setup_all_connections.sh
-```
+Go to Airflow UI → Admin → Connections and add connections as needed by your DAGs (MinIO S3, PostgreSQL, etc.)
 
 ## Project Structure
 
